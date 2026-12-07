@@ -13,7 +13,7 @@ void writePolyTyp(std::string const * fineName, KNM < double > * nodesPoly, KN <
 
   if (verbosity) {
     std::cout << "------------------------------------------------------ " << std::endl;
-    std::cout << "PMDT NODES IN POLYMESH " << nodesPoly -> N() << std::endl;
+    std::cout << "PDMT NODES IN POLYMESH " << nodesPoly -> N() << std::endl;
     std::cout << "------------------------------------------------------ " << std::endl;
   }
 
@@ -37,7 +37,7 @@ void writePolyTyp(std::string const * fineName, KNM < double > * nodesPoly, KN <
   //------------ Write cells ----------------//
   if (verbosity) {
     std::cout << "------------------------------------------------------ " << std::endl;
-    std::cout << "PMDT CELS IN POLYMESH " << CellsPoly -> N() << std::endl;
+    std::cout << "PDMT CELLS IN POLYMESH " << CellsPoly -> N() << std::endl;
     std::cout << "------------------------------------------------------ " << std::endl;
   }
 

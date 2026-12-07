@@ -21,8 +21,8 @@ void writePolyVtu(std::string const * fineName, KNM < double > * nodesPoly, KN <
 
   if (verbosity) {
     std::cout << "------------------------------------------------------ " << std::endl;
-    std::cout << "PMDT NODES IN POLYMESH " << NumberOfPoints << std::endl;
-    std::cout << "PMDT CELLS IN POLYMESH " << NumberOfCells << std::endl;
+    std::cout << "PDMT NODES IN POLYMESH " << NumberOfPoints << std::endl;
+    std::cout << "PDMT CELLS IN POLYMESH " << NumberOfCells << std::endl;
     std::cout << "------------------------------------------------------ " << std::endl;
   }
 
@@ -138,7 +138,7 @@ void writePolyVtk(std::string const * fineName, KNM < double > * nodesPoly, KN <
 
   if (verbosity) {
     std::cout << "------------------------------------------------------ " << std::endl;
-    std::cout << "PMDT NODES IN POLYMESH " << nodesPoly -> N() << std::endl;
+    std::cout << "PDMT NODES IN POLYMESH " << nodesPoly -> N() << std::endl;
     std::cout << "------------------------------------------------------ " << std::endl;
   }
 
@@ -154,9 +154,9 @@ void writePolyVtk(std::string const * fineName, KNM < double > * nodesPoly, KN <
   //------------ Write cells ----------------//
   if (verbosity) {
     std::cout << "------------------------------------------------------ " << std::endl;
-    std::cout << "PMDT CELS IN POLYMESH " << CellsPoly -> N() << std::endl;
-    //std::cout << "PMDT CELS IN POLYMESH " << (*CellsPoly)(0).N()  << std::endl;
-    //std::cout << "PMDT CELS IN POLYMESH " << (*CellsPoly)(0)(0)  << std::endl;
+    std::cout << "PDMT CELLS IN POLYMESH " << CellsPoly -> N() << std::endl;
+    //std::cout << "PDMT CELLS IN POLYMESH " << (*CellsPoly)(0).N()  << std::endl;
+    //std::cout << "PDMT CELLS IN POLYMESH " << (*CellsPoly)(0)(0)  << std::endl;
     std::cout << "------------------------------------------------------ " << std::endl;
   }
 
