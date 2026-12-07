@@ -156,7 +156,7 @@ AnyType polyMeshWrite_Op<K>::operator()(Stack stack) const
 
     if(verbosity){
      std::cout << "------------------------------------------------------ " <<  std::endl;
-     std::cout << "PMDT will now write the polyhedral mesh " << *inputfile  << std::endl;
+     std::cout << "PDMT will now write the polyhedral mesh " << *inputfile  << std::endl;
      std::cout << "------------------------------------------------------ " <<  std::endl;
     }
 
