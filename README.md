@@ -1,7 +1,7 @@
 [![UB24.04_NO_MED](https://github.com/mohd-afeef-badri/pdmt/actions/workflows/UB24.04_NO_MEDIO.yml/badge.svg)](https://github.com/mohd-afeef-badri/pdmt/actions/workflows/UB24.04_NO_MEDIO.yml)      [![UB24.04_WITH_MED](https://github.com/mohd-afeef-badri/pdmt/actions/workflows/UB24.04_WITH_MEDIO.yml/badge.svg)](https://github.com/mohd-afeef-badri/pdmt/actions/workflows/UB24.04_WITH_MEDIO.yml)
 ![image](https://github.com/user-attachments/assets/74f0a22c-2310-41fd-8ca6-302c8d349eaf)
 
-PDMT, acryonm for Parallel Dual Meshing Tool, is a polyhedral meshing/remsehing tool. It harnesses the power of the finite element framework (FreeFEM) to facilitate the seamless transformation of a triangular or tetrahedral mesh into a more versatile and efficient polyhedral mesh. PDMT adeptly identifies the dual structure of the original triangular mesh, thereby establishing a solid foundation for the subsequent creation of the polyhedral mesh. The underlying Voronoi frame is utilized to form this new polyhedral mesh, ensuring optimal utilization of computational resources and enhancing the mesh's adaptability for a diverse range of engineering simulations and scientific analyses.
+PDMT, an acronym for Parallel Dual Meshing Tool, is a polyhedral meshing/remeshing tool. It harnesses the power of the finite element framework (FreeFEM) to facilitate the seamless transformation of a triangular or tetrahedral mesh into a more versatile and efficient polyhedral mesh. PDMT adeptly identifies the dual structure of the original triangular mesh, thereby establishing a solid foundation for the subsequent creation of the polyhedral mesh. The underlying Voronoi frame is utilized to form this new polyhedral mesh, ensuring optimal utilization of computational resources and enhancing the mesh's adaptability for a diverse range of engineering simulations and scientific analyses.
 
 **3D mesh example**
 <img width="1125" height="498" alt="test1" src="https://github.com/user-attachments/assets/6e7bf34a-b693-4a28-8855-eec09f72c2de" />
@@ -97,7 +97,7 @@ Next, use the `configure` script to configure the build with the required option
 In this configuration:
 
 - PDMT will be installed in the  `/home/Work/tmp/pdmt` directory. You can choose a directory that you wish to install PDMT.
-- After successfull install, the root directories for medcoupling, medfile, and hdf5 will be automatically located in `ext/MEDCOUPLING-9.15.0/INSTALL`.
+- After a successful installation, the root directories for medcoupling, medfile, and hdf5 will be automatically located in `ext/MEDCOUPLING-9.15.0/INSTALL`.
 - Ensure that FreeFEM is already installed and available in your `$PATH`. If not use flag `--with-FreeFEM` to configure with FreeFEM installed elsewhere.
 
 ##### Compile PDMT:
@@ -140,7 +140,7 @@ By following these steps, you will have successfully compiled and installed PDMT
 
 After installation is done you can simply launch the PDMT mesh conversion via a TUI in any folder of choice. The list of command line flags it accepts
 
-- `--debug`    : to print some verbos info about the meshing process
+- `--debug`    : to print some verbose info about the meshing process
 - `--mesh`     : to provide mesh for conversion, it accepts .mesh, .msh, .vtk, .med(conditional) formats. Also accepts ("square" or "circle").
 - `--dimension`: input mesh type (`2` by default, `3` for tetrahedra, or `3S` for a triangular surface embedded in 3D).
 - `--feature_angle`: preserve 3D boundary edges sharper than this angle (`45` degrees by default).
@@ -222,7 +222,7 @@ PDMT --dimension 3 \
   --out_mesh polyhedra.vtu
 ```
 
-The default `--feature_angle 45` keeps sharp corners while merging smooth surface regions. Use a larger value for more aggressive merging, for example`--feature_angle 80`; use a smaller value to preserve more boundary edges. Edges separating different boundary labels are always preserved.
+The default `--feature_angle 45` keeps sharp corners while merging smooth surface regions. Use a larger value for more aggressive merging, for example `--feature_angle 80`; use a smaller value to preserve more boundary edges. Edges separating different boundary labels are always preserved.
 
 Tetrahedral 3D mode supports three dual representations. `smooth_dual` is the default and connects neighboring tetrahedron barycentres directly across ordinary internal subdivisions. `subdivided_dual` retains the intervening tetra-face barycentres and smooth boundary-edge midpoints:
 
@@ -244,7 +244,7 @@ PDMT --dimension 3 \
   --out_mesh circumcentric-polyhedra.vtu
 ```
 
-This mode tries to constructs the geometric Voronoi cell of every tetra-mesh vertex from perpendicular-bisector half-spaces, then clips those cells to the original tetrahedral domain. Internal interfaces are therefore planar Voronoi polygons; the output contains the merged polygons themselves, not their temporary construction triangles. On the domain boundary, PDMT merges only triangles belonging to the same connected coplanar patch, so a curved skin cannot become one warped face. PDMT starts from the local tetrahedral neighbours and uses a nearest-site search to discover any additional bisectors needed by a non-Delaunay input. Final faces are checked for planarity and self-intersection, co-spherical duplicate pieces are removed, polygon edges are conformed across every cell shell, and the original domain volume is preserved. 
+This mode tries to construct the geometric Voronoi cell of every tetra-mesh vertex from perpendicular-bisector half-spaces, then clips those cells to the original tetrahedral domain. Internal interfaces are therefore planar Voronoi polygons; the output contains the merged polygons themselves, not their temporary construction triangles. On the domain boundary, PDMT merges only triangles belonging to the same connected coplanar patch, so a curved skin cannot become one warped face. PDMT starts from the local tetrahedral neighbours and uses a nearest-site search to discover any additional bisectors needed by a non-Delaunay input. Final faces are checked for planarity and self-intersection, co-spherical duplicate pieces are removed, polygon edges are conformed across every cell shell, and the original domain volume is preserved.
 
 > Volume regularization with `--smooth_iterations` is not supported for `circumcentric_dual` because moving Voronoi vertices would destroy the bisector geometry.
 
@@ -329,7 +329,7 @@ PdmtPolyMeshWrite("polyhedra.med",
 
 Cell face references use signed, one-based face IDs: the sign records whether the face orientation agrees with the global face connectivity.
 
-### 3D  surface polytopal meshes
+### 3D surface polytopal meshes
 
 Use `--dimension 3S` for a triangular surface embedded in 3D. Each input vertex produces one dual polygon on a smooth part of the surface. A sharp, boundary, region-interface, or explicitly conserved edge splits the polygon fan so the feature remains part of the polygon connectivity.
 
@@ -400,7 +400,7 @@ For generating meshes that are presented above you can use the mesh files provid
 PDMT --debug --mesh /msh/disk5holes.vtk
 ```
 
-- for the pentagon mesh is provided in `.mesh` fromat
+- the pentagon mesh is provided in `.mesh` format
 
 ```bash
 PDMT --debug --mesh /msh/pentagon.mesh

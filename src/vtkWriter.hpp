@@ -314,7 +314,7 @@ void parallelIO (string *&name, MPI_Comm *const &comm, int *tPvd, int *mpiSize, 
 }
 
 
-void PvtuWriter( string*& pffname , const int mpiSize, const int timePvd, const string basVtuFileName)
+void PvtuWriter( string*& pffname , const int mpiSize, const int timePvd, const string baseVtuFileName)
 {
 
   std::string ProcZero;
@@ -355,7 +355,7 @@ void PvtuWriter( string*& pffname , const int mpiSize, const int timePvd, const 
 
     for(int i = 0; i < mpiSize; ++i) {
       pvtu << "    <Piece Source=\"";
-      pvtu << basVtuFileName << "_";
+      pvtu << baseVtuFileName << "_";
       if(mpiSize > 1)
        pvtu << to_string(mpiSize) + "_";
       pvtu << std::setw(4) << std::setfill('0') << timePvd;

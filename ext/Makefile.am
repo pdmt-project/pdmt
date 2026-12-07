@@ -37,7 +37,7 @@ CMAKE_FLAGS_MEDCOUPLING = \
 
 
 #--------------------------------------------------------------------------------
-# TRIGGER BUILD OF MEDCOULING BASED ON --build-dependencies flag
+# TRIGGER BUILD OF MEDCOUPLING BASED ON --build-dependencies flag
 #--------------------------------------------------------------------------------
 if BUILDDEPENDENCIES
 LIST_MAKE_EXECUTE = download-dependencies \
@@ -54,7 +54,7 @@ all-local: $(LIST_MAKE_EXECUTE)
 install-exec-local:
 	@echo ""
 	@echo "*============================================================*"
-	@echo "   external depndencies intallation phase "
+	@echo "   external dependencies installation phase "
 	@echo "*============================================================*"
 	@echo ""
 	
@@ -78,14 +78,14 @@ medcoupling-build: MEDCOUPLING-$(MEDCOUPLING_VERSION)/INSTALL/MEDCOUPLING/lib/li
 MEDCOUPLING-$(MEDCOUPLING_VERSION)/INSTALL/MEDCOUPLING/lib/libmedcoupling.so: MEDCOUPLING-$(MEDCOUPLING_VERSION).tar.gz
 	@echo ""
 	@echo "*============================================================*"
-	@echo " MEDCOUPLING installation began for you be patient:   "
+	@echo " MEDCOUPLING installation has started.   "
 	@echo "   - Download using wget version $(MEDCOUPLING_VERSION)"
-	@echo "   - to overide provide ext/MEDCOUPLING-$(MEDCOUPLING_VERSION).tar.gz"
+	@echo "   - to override, provide ext/MEDCOUPLING-$(MEDCOUPLING_VERSION).tar.gz"
 	@echo "*============================================================*"
 	@echo ""
 	@echo ""
 	@echo "*---------------------------------*"
-	@echo "   untaring MEDCOUPLING-$(MEDCOUPLING_VERSION).tar.gz"
+	@echo "   extracting MEDCOUPLING-$(MEDCOUPLING_VERSION).tar.gz"
 	@echo "*---------------------------------*"
 	@echo ""
 	tar -xzf MEDCOUPLING-$(MEDCOUPLING_VERSION).tar.gz
@@ -129,14 +129,14 @@ medio-build: medio-$(MEDIO_VERSION)/src/medio.so
 medio-$(MEDIO_VERSION)/src/medio.so: medio-$(MEDIO_VERSION).tar.gz
 	@echo ""
 	@echo "*============================================================*"
-	@echo " MEDIO installation began for you be patient:   "
+	@echo " MEDIO installation has started.   "
 	@echo "   - Download using wget version $(MEDIO_VERSION)"
-	@echo "   - to overide provide ext/medio-$(MEDIO_VERSION).tar.gz"
+	@echo "   - to override, provide ext/medio-$(MEDIO_VERSION).tar.gz"
 	@echo "*============================================================*"
 	@echo ""
 	@echo ""
 	@echo "*---------------------------------*"
-	@echo "   untaring medio-$(MEDIO_VERSION).tar.gz"
+	@echo "   extracting medio-$(MEDIO_VERSION).tar.gz"
 	@echo "*---------------------------------*"
 	@echo ""
 	tar -xzf medio-$(MEDIO_VERSION).tar.gz

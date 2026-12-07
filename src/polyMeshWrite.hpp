@@ -183,16 +183,16 @@ AnyType polyMeshWrite_Op<K>::operator()(Stack stack) const
     {
 
      int timePvd, mpiSize;
-     string basVtuFileName = "";
+     string baseVtuFileName = "";
 
-     parallelIO(inputfile, 0, &timePvd, &mpiSize, &basVtuFileName);
+     parallelIO(inputfile, 0, &timePvd, &mpiSize, &baseVtuFileName);
      if(withFaces)
        writePolyVtu3D(inputfile,nodesPoly,CellsPoly,FacesPoly,LabelsPoly,FaceLabelsPoly);
      else
        writePolyVtu(inputfile,nodesPoly,CellsPoly,EdgesPoly, LabelsPoly);
 
      if( mpiSize > 1 )
-       PvtuWriter(inputfile,mpiSize,timePvd,basVtuFileName);
+       PvtuWriter(inputfile,mpiSize,timePvd,baseVtuFileName);
     }
 
 

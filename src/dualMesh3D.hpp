@@ -463,7 +463,7 @@ public:
 };
 
 
-// BB structire
+// Bounding box structure
 // 1. Corner points: minimum and maximum
 // 2. Include a point: update the bounding box to include the point
 // 3. Overlaps: check if two bounding boxes overlap with a given tolerance
@@ -486,8 +486,8 @@ struct Bounds {
   }
 };
 
-// BB tree serches index of tetra  whose BB overlap with a given query BB
-//The tree is built once for the mesh
+// The bounding box tree finds tetrahedra whose bounding boxes overlap the query box.
+// The tree is built once for the mesh.
 class TetBoundsTree {
 
   // grouped tetrahedra bounding boxes

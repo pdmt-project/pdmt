@@ -381,8 +381,8 @@ AC_MSG_RESULT([ LIBS_MED     FLAGS    : '$LIBS_MED'])
 AC_MSG_RESULT([])
 
 test $hdf5 == no -o $medfile == no -o $medcoupling == no && AC_MSG_WARN([
-PDMT will is not configured with med support,
-you did not provide the flags:
+PDMT is configured without MED support.
+You did not provide the flags:
     --with-hdf5
     --with-medfile
     --with-medcoupling
@@ -429,7 +429,7 @@ test "$os_type" == "windows" && AC_SUBST(SO_SUFFIX,"dll"  )
 test "$os_type" == "mac"     && AC_SUBST(SO_SUFFIX,"dylib")
 test "$os_type" == "linux"   && AC_SUBST(SO_SUFFIX,"so"   )
 
-AC_MSG_RESULT([ Shared object sufix   : '$SO_SUFFIX'])
+AC_MSG_RESULT([ Shared object suffix  : '$SO_SUFFIX'])
 dnl ---------------------------------------------------------------
 
 SECTION_TITLE([    generating the required makefiles   ])
