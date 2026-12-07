@@ -76,7 +76,7 @@ int orientation(Point2D p, Point2D q, Point2D r)
                (q.x - p.x) * (r.y - q.y);
 
   if (val == 0) return 0;   // collinear
-  return (val > 0)? 1: 2;   // clock or counterclock wise
+  return (val > 0)? 1: 2;   // clockwise or counterclockwise
 }
 
 // A function used by library function qsort() to sort an

@@ -31,9 +31,9 @@
 
        --version  : to print version info
        --help     : to print some help info
-       --debug    : to print some verbos info
+       --debug    : to print some verbose info
        --mesh     : to provide external mesh (accepts .mesh, .msh, .vtk, .med)
-       --out_mesh : to provide saved mesh name (accepts , .med, .vtu, .vtk, typ2)
+       --out_mesh : to provide saved mesh name (accepts .med, .vtu, .vtk, .typ2)
                     also accepts ("square" or "circle")
        --med_mesh_name     : to provide name of mesh in med file
 

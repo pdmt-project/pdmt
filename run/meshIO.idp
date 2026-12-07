@@ -7,7 +7,7 @@
      Author(s): Mohd Afeef Badri
      Email    : mohd-afeef.badri@cea.com
      Date     : 22/02/2022
-     Comment  : contains fuctions to load meshes in diffrent format.
+     Comment  : contains functions to load meshes in different formats.
 
      -------------------------------------------------------------------
 
@@ -41,7 +41,7 @@ func mesh loadTheMesh(string meshName, string medMeshName){
 // mesh Th2D:
 //   $\mathcal{T}_h$ is triangulation of $\Omega$ with size  $h$. The
 //   $\mathcal{T}_h$ is a set of triangles $\{T_k\}_{k=1,\cdots,n_t}$
-//   with $n_t$ being the nuber of triangles. Also $\Omega_h=\cup_{k=1}^{n_t}T_k$.
+//   with $n_t$ being the number of triangles. Also $\Omega_h=\cup_{k=1}^{n_t}T_k$.
 //----------------------------------------------------------------------------
 
     mesh Th2D;

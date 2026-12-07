@@ -41,8 +41,11 @@ check-local: test-vtk test-msh test-mesh test-med test-2d-modes test-3d test-con
 	@echo "*============================================================*"
 	@echo ""
 
-UnitTestCovexHull: UnitTestCovexHull.edp
-	$(MED_TEST_ENV) $(FFMPI) -np 1 UnitTestCovexHull.edp -v 0 -ns -nw > UnitTestCovexHull.log
+.PHONY: UnitTestConvexHull UnitTestCovexHull
+UnitTestCovexHull: UnitTestConvexHull
+
+UnitTestConvexHull: UnitTestConvexHull.edp
+	$(MED_TEST_ENV) $(FFMPI) -np 1 UnitTestConvexHull.edp -v 0 -ns -nw > UnitTestConvexHull.log
 
 test-2d-modes: check_2d_dual_vtu.py
 	./../run/PDMT --dimension 2 --mesh square --square_mesh_size 4 --mode smooth_dual --out_mesh test_2d_smooth.vtu > test_2d_smooth.log
